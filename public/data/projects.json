@@ -234,7 +234,7 @@
     "institution": "Telkom University",
     "summary": "Five AI modules in one CXR system: classification, organ segmentation, report generation, VQA, visual grounding. Ships as both a web app and a desktop app.",
     "highlights": [
-      "Pathology classification across 14 disease categories, expanding to 20+ aligned to Indonesian Ministry of Health categories. Fine-tuned on VinBig and NIH ChestX-ray14, comparing DenseNet and transformer-based architectures.",
+      "Pathology classification using models fine-tuned on chest X-ray datasets.",
       "Organ segmentation covering right lung, left lung, and heart, outputting masks and annotated overlays from DICOM inputs.",
       "Report generation producing structured clinical findings and impressions from CXR images.",
       "Backend: FastAPI, PostgreSQL, Redis, Docker Compose; AI modules served as microservices.",

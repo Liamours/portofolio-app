@@ -1,35 +1,35 @@
 [
   {
-    "role": "Research Assistant, Multi-Task CXR Foundation Model",
+    "role": "Research Assistant, Chest X-Ray Analysis",
     "organization": "Telkom University",
     "period": "2026 – Present",
     "type": "research",
     "highlights": [
-      "Built a hierarchical pathology classifier aligned to Indonesian clinical-authority disease categories, with fallback uncertainty estimation for ambiguous cases.",
-      "Delivered the classifier and organ segmentation as microservices, and contributed to the deployed web application and the report-generation model.",
-      "First-authored a study pooling seven public chest radiograph datasets to test whether hierarchy-consistency regularization improves multi-label classification. Accepted at IBIOMED 2026, pending TPC approval."
+      "Developed a hierarchical pathology classifier and uncertainty estimation for chest radiographs.",
+      "Contributed classification and organ segmentation services, the web application, and report generation.",
+      "First-authored a study of hierarchy-consistency regularization across seven public chest radiograph datasets, presented at IBIOMED 2026."
     ],
     "portfolio": true
   },
   {
     "role": "Dashboard Automation Specialist",
-    "organization": "CoE BHT, Telkom University",
+    "organization": "Center of Excellence Biomedical & Healthcare Technology, Telkom University",
     "period": "June 2026 – October 2026",
     "type": "research",
     "highlights": [
-      "Built a retrieval-augmented generation pipeline over CoE BHT's research documents: Docling for document extraction, text embeddings for retrieval, and both local Ollama-served Llama models and API-based models for natural-language query.",
-      "Built scrapers pulling researcher publication and citation data from SINTA, Google Scholar and the DOI API, automating data collection for CoE BHT's research KPI dashboards."
+      "Built a retrieval-augmented question-answering pipeline for research documents using Docling, text embeddings, and language models.",
+      "Collected publication and citation data from SINTA, Google Scholar, and DOI records for research dashboards."
     ],
     "portfolio": false
   },
   {
     "role": "AI Engineer Intern",
-    "organization": "Bandung Techno Park · Trans Track",
+    "organization": "Bandung Techno Park, Trans Track",
     "period": "March 2025 – June 2026",
     "type": "research",
     "highlights": [
-      "Built the data cleaning, labelling, and pairing pipeline that prepared raw MDVR alarm footage from three mining fleets for fatigue model training.",
-      "Primary engineer on the production inference service: a FastAPI, Celery, and Redis Docker stack on a CPU-only VM that serves a fleet telematics client, with automated tests and a documented API contract."
+      "Prepared and labelled dashcam recordings from three mining fleets for fatigue model training.",
+      "Developed the production inference service using FastAPI, Celery, and Redis, and built a demonstration application."
     ],
     "portfolio": true
   },
@@ -39,8 +39,8 @@
     "period": "November 2024 – December 2025",
     "type": "research",
     "highlights": [
-      "Fine-tuned BirdNET on 12,511 recordings across 200 endemic and endangered species in Indonesia, Malaysia, and Borneo.",
-      "Raised accuracy from 69.0% to 76.3% and macro F1 from 53.6% to 65.9%. Published at ICITACEE 2025 (IEEE Xplore) as first author."
+      "Fine-tuned BirdNET for identifying 200 bird species using recordings from Indonesia and Malaysia.",
+      "First-authored the resulting paper, published at ICITACEE 2025."
     ],
     "portfolio": true
   },
@@ -50,8 +50,8 @@
     "period": "April 2026 – June 2026",
     "type": "research",
     "highlights": [
-      "Screened papers for a systematic literature review using Zotero and Parsifal with AI-assisted triage, applying PRISMA-aligned quality assessment and structured data extraction.",
-      "Produced a synthesis mapping publication trends by year, covering the full reviewed corpus."
+      "Screened studies and extracted data for a systematic literature review using Zotero and Parsifal.",
+      "Synthesized publication trends across the reviewed studies."
     ],
     "portfolio": true
   },
@@ -61,8 +61,8 @@
     "period": "August 2024 – February 2025",
     "type": "research",
     "highlights": [
-      "Annotated bone scan images supervised by nuclear medicine physicians at Dr. Hasan Sadikin Hospital, Universitas Padjadjaran.",
-      "Built a skeletal segmentation and biomarker quantification pipeline covering 12 anatomical regions. Patient-level AUC 0.956."
+      "Annotated bone scan images under the supervision of nuclear medicine physicians at Dr. Hasan Sadikin Hospital and Universitas Padjadjaran.",
+      "Developed skeletal segmentation and biomarker quantification methods for whole-body bone scans."
     ],
     "portfolio": true
   },
@@ -72,8 +72,8 @@
     "period": "June 2025 – February 2026",
     "type": "organization",
     "highlights": [
-      "Recruited, taught, and evaluated 29 students in NLP and computer vision across two semesters of weekly sessions.",
-      "Supervised 15 project groups from proposal to final demonstration, evaluating technical and scientific quality at each stage."
+      "Taught and evaluated students in natural language processing and computer vision.",
+      "Supervised student project groups from proposal to final demonstration."
     ],
     "portfolio": true
   },
@@ -83,8 +83,8 @@
     "period": "January 2025 – January 2026",
     "type": "organization",
     "highlights": [
-      "Designed and led a sound-based crop pest detection system at YESIST12 Maker Fair, covering cricket localization and sound classification for Indonesian farm fields.",
-      "Identified and distributed competition opportunities across IEEE and BELMAWA programs."
+      "Designed a sound-based crop pest detection system for the YESIST12 Maker Fair.",
+      "Shared student competition opportunities through the IEEE Student Branch."
     ],
     "portfolio": false
   },
@@ -94,8 +94,8 @@
     "period": "October 2024 – February 2025",
     "type": "organization",
     "highlights": [
-      "Built end-to-end plant disease classifier as team lead on PlantVillage Dataset: data cleaning, model training, and Streamlit deployment. Accuracy 0.97, delivered in one semester.",
-      "Won 3rd place at CCI Summit Kaggle. Awarded 2nd Best Final Project in the Study Group."
+      "Led a student team developing a plant disease classifier using the PlantVillage dataset and Streamlit.",
+      "Received second best final project in the study group."
     ],
     "portfolio": false
   },
@@ -105,8 +105,8 @@
     "period": "August 2023 – May 2024",
     "type": "organization",
     "highlights": [
-      "Built a 3-class sentiment classifier (positive / negative / neutral) achieving 70% accuracy, comparing LSTM, GRU, BERT, LightGBM, XGBoost, and CatBoost on the same dataset.",
-      "Submitted to Kaggle as part of a competitive cycle within the division's annual program."
+      "Compared machine learning models for sentiment classification using a three-class text dataset.",
+      "Submitted the project to an internal Kaggle competition."
     ],
     "portfolio": false
   },

@@ -4,6 +4,7 @@
     <main>
       <HeroSection />
       <AboutSection />
+      <MarqueeBand />
       <ProjectsSection />
       <ExperienceSection />
       <PublicationsSection />
@@ -11,26 +12,17 @@
       <ContactSection />
     </main>
     <footer class="footer">
-      <p>M. Rifqi Dzaky Azhad · {{ new Date().getFullYear() }}</p>
+      <p>&copy; {{ new Date().getFullYear() }} M. Rifqi Dzaky Azhad</p>
     </footer>
   </div>
 </template>
 
-<style>
-.section {
-  padding: 2rem;
-  border-top: 1px solid #000;
-}
-
-.container {
-  max-width: 800px;
-  margin: 0 auto;
-}
-</style>
-
 <style scoped>
 .footer {
-  padding: 1rem 2rem;
-  border-top: 1px solid #000;
+  background: var(--ink);
+  color: #b9cfd1;
+  text-align: center;
+  padding: 1.6rem 1rem;
+  font-size: 0.85rem;
 }
 </style>

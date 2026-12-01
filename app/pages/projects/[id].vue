@@ -2,43 +2,48 @@
   <div>
     <NavBar />
 
-    <main v-if="project" class="container">
-      <p><NuxtLink to="/#projects">← Projects</NuxtLink></p>
+    <main v-if="project" class="detail container">
+      <NuxtLink to="/#projects" class="btn btn--ghost back">Back to projects</NuxtLink>
 
       <h1>{{ project.title }}</h1>
-      <p>
-        {{ project.type }}
-        <span v-if="project.status"> · {{ project.status === 'in-progress' ? 'In Progress' : 'Planned' }}</span>
-        <span v-if="project.period"> · {{ project.period }}</span>
+      <p class="meta">
+        <span class="chip">{{ project.type }}</span>
+        <span v-if="project.status" class="chip chip--open">{{ project.status === 'in-progress' ? 'In Progress' : 'Planned' }}</span>
+        <span v-if="project.period" class="period">{{ project.period }}</span>
       </p>
-      <p v-if="project.institution">{{ project.institution }}</p>
-      <p v-if="project.funding">{{ project.funding }}</p>
+      <p v-if="project.institution" class="note">{{ project.institution }}</p>
+      <p v-if="project.funding" class="note">{{ project.funding }}</p>
 
-      <p>{{ project.summary }}</p>
+      <p class="summary">{{ project.summary }}</p>
       <p v-if="project.narrative" class="narrative">{{ project.narrative }}</p>
 
       <div v-if="project.images?.length" class="images">
-        <img v-for="img in project.images" :key="img" :src="img" :alt="project.title" />
+        <img v-for="img in project.images" :key="img" :src="img" :alt="project.title" loading="lazy" />
       </div>
 
-      <ul v-if="project.stats?.length">
-        <li v-for="s in project.stats" :key="s.label">{{ s.label }}: {{ s.value }}</li>
+      <ul v-if="project.stats?.length" class="stats">
+        <li v-for="s in project.stats" :key="s.label">
+          <strong>{{ s.value }}</strong>
+          <span>{{ s.label }}</span>
+        </li>
       </ul>
 
-      <ul>
+      <ul class="highlights">
         <li v-for="(h, i) in project.highlights" :key="i">{{ h }}</li>
       </ul>
 
-      <p>Stack: {{ project.stack.join(', ') }}</p>
+      <ul class="stack">
+        <li v-for="s in project.stack" :key="s" class="chip">{{ s }}</li>
+      </ul>
 
-      <p>
-        <span v-if="project.links?.github"><a :href="project.links.github" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-        <span v-if="project.links?.demo"> · <a :href="project.links.demo" target="_blank" rel="noopener noreferrer">Demo</a></span>
-        <span v-if="project.links?.paper"> · <a :href="project.links.paper" target="_blank" rel="noopener noreferrer">Paper</a></span>
+      <p class="links">
+        <a v-if="project.links?.github" :href="project.links.github" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+        <a v-if="project.links?.demo" :href="project.links.demo" target="_blank" rel="noopener noreferrer" class="btn">Demo</a>
+        <a v-if="project.links?.paper" :href="project.links.paper" target="_blank" rel="noopener noreferrer" class="btn">Paper</a>
       </p>
     </main>
 
-    <div v-else class="container">
+    <div v-else class="detail container">
       <p>Project not found. <NuxtLink to="/">Go home</NuxtLink></p>
     </div>
   </div>
@@ -55,31 +60,110 @@ const project = computed<Project | null>(() =>
 )
 
 useHead({
-  title: computed(() => project.value ? `${project.value.title} — Rifqi` : 'Project')
+  title: computed(() => project.value ? `${project.value.title} | Rifqi` : 'Project')
 })
 </script>
 
 <style scoped>
-.container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
+.detail {
+  max-width: 860px;
+  padding-top: 2.5rem;
+  padding-bottom: 5rem;
+}
+
+.back {
+  padding: 0.45rem 1.1rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.8rem;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0.5rem;
+}
+
+.period,
+.note {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.summary {
+  margin-top: 1.4rem;
+  font-size: 1.08rem;
+}
+
+.narrative {
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
 }
 
 .images {
-  margin: 1.5rem 0;
-  display: flex;
-  flex-direction: column;
+  margin: 2rem 0;
+  display: grid;
   gap: 1rem;
 }
 
 .images img {
-  max-width: 100%;
-  display: block;
+  width: 100%;
+  border-radius: 18px;
 }
 
-.narrative {
-  margin-top: 0.75rem;
-  font-style: italic;
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.stats li {
+  background: var(--cyan-pale);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+
+.stats strong {
+  display: block;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--teal-deep);
+}
+
+.stats span {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.highlights {
+  margin: 1.5rem 0;
+  color: var(--ink-soft);
+}
+
+.highlights li + li {
+  margin-top: 0.4rem;
+}
+
+.stack {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.8rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
 }
 </style>

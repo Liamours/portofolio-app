@@ -15,8 +15,8 @@
     "year": 2025,
     "type": "Conference Paper",
     "role": "author",
-    "authors": "M. Rifqi Dzaky Azhad, Rafiq Labib, Athila Ramdani Saputra, Edward Ferdian et al.",
-    "context": "Raised accuracy from 69.0% to 76.3% and macro F1 from 53.6% to 65.9% on 200 endemic and endangered species. First author.",
+    "authors": "M. Rifqi Dzaky Azhad, Rafiq Labib, Athila R. Saputra, Fathan A. Maulana, Ema Rachmawati, Mohamad Fizl S. Ramji, Rohana Sapawi, Edward Ferdian",
+    "context": "Bird sound classification for 200 species in Indonesia and Malaysia. First author.",
     "link": "https://ieeexplore.ieee.org/document/11233192"
   },
   {
@@ -41,12 +41,13 @@
   },
   {
     "title": "Gated Mixture-of-Experts Fusion for Multimodal Deepfake Detection Under Mixed Manipulation Scenarios",
-    "venue": "ICoDSA 2026, IEEE Xplore (pending presentation)",
+    "venue": "ICoDSA 2026, IEEE Xplore",
     "year": 2026,
-    "type": "Conference Paper (Accepted)",
+    "type": "Conference Paper",
     "role": "author",
     "authors": "Aprilianza Muhammad Yusup, M. Rifqi Dzaky Azhad, Ahmad Taufiq Nur Rohman, Ema Rachmawati",
-    "context": "Modality Reliability Gate routing each 2-second segment to an audio or visual expert, with a per-segment interpretability signal. Second author."
+    "context": "Modality Reliability Gate routing each 2-second segment to an audio or visual expert, with a per-segment interpretability signal. Second author.",
+    "link": "https://ieeexplore.ieee.org/document/11754844"
   },
   {
     "title": "PACT: Compliance Reporting in PPE Detection Based on Pose-Anchored Body Region Assignment",
@@ -59,7 +60,7 @@
     "link": "https://ieeexplore.ieee.org/document/11666600"
   },
   {
-    "title": "Bone Scan Biomarker Quantification Dataset",
+    "title": "Ground-Truth and Pseudo-Label Segmentation Masks for Bone Scan Metastases Detection and Biomarker Quantification",
     "venue": "Zenodo",
     "year": 2026,
     "type": "Dataset",
@@ -69,7 +70,7 @@
     "link": "https://zenodo.org/records/21450443"
   },
   {
-    "title": "Whole-Body Bone Scintigraphy Segmentation Masks: Ground-Truth Annotations for Bone Area Segmentation",
+    "title": "Whole-Body Bone Scintigraphy Segmentation Masks, Ground-Truth Annotations for Bone Area Segmentation",
     "venue": "Zenodo",
     "year": 2025,
     "type": "Dataset",
@@ -92,10 +93,11 @@
     "title": "ScintiGround-38K: A Grounded Visual Question Answering Benchmark for Paired Anterior-Posterior Bone Scintigraphy",
     "venue": "Journal of Imaging Informatics in Medicine",
     "year": 2026,
-    "type": "Journal Paper (Accepted)",
+    "type": "Journal Paper",
     "role": "author",
     "authors": "M. Rifqi Dzaky Azhad, Ema Rachmawati",
-    "context": "38,469 instances for visual question answering, image localization and grounded VQA, built from 23,967 anterior and posterior image pairs across 2,815 patients. First author."
+    "context": "38,469 instances for visual question answering, image localization and grounded VQA, built from 23,967 anterior and posterior image pairs across 2,815 patients. First author.",
+    "link": "https://doi.org/10.1007/s10278-026-02567-x"
   },
   {
     "title": "Enabling Lesion-Level Bone Metastasis Classification from Bounding-Box Annotations in Whole-Body Bone Scintigraphy",
@@ -104,20 +106,21 @@
     "type": "Journal Paper (Under Review)",
     "role": "author",
     "authors": "Ema Rachmawati, M. Rifqi Dzaky Azhad, Ida Bagus Indrabudhi Kusuma, Dzaky Alfaris, Rafiq Labib",
-    "context": "Box-supervised pipeline deriving a lesion mask from each bounding box, making radiomic characterisation of 19,810 lesions feasible without new manual delineation. Second author."
+    "context": "Box-supervised pipeline deriving a lesion mask from each bounding box, making radiomic characterisation of 19,810 lesions feasible without new manual delineation. Second author.",
+    "link": "https://ssrn.com/abstract=7268579"
   },
   {
     "title": "Does Hierarchy-Consistency Regularization Help Multi-Label Chest Radiograph Classification? Evidence from a Seven-Dataset Pooled Corpus",
     "venue": "IBIOMED 2026, 6th International Conference on Biomedical Engineering",
     "year": 2026,
-    "type": "Conference Paper (Accepted)",
+    "type": "Conference Paper (Presented)",
     "role": "author",
     "authors": "M. Rifqi Dzaky Azhad, Muhammad Al Abrar, Ema Rachmawati",
-    "context": "Seven public chest radiograph datasets (CheXpert, COVIDx-CXR4, NIH ChestX-ray14, PadChest, TBX11K, VinDr-CXR, VinDr-PCXR) pooled into 527,745 images across 51 Indonesian clinical-authority disease categories (PDPI/PNPK/KKI taxonomy). First author."
+    "context": "Study of hierarchy-consistency regularization using seven public chest radiograph datasets. First author."
   },
   {
     "title": "Mask Image of Whole-Body Bone Scan Image Dataset",
-    "venue": "Hak Cipta, Direktorat Jenderal Kekayaan Intelektual, Kementerian Hukum dan HAM RI",
+    "venue": "Directorate General of Intellectual Property, Indonesia",
     "year": 2025,
     "type": "Copyright",
     "role": "contributor",
@@ -126,11 +129,20 @@
   },
   {
     "title": "Aplikasi Deteksi Penyebaran Kanker pada Citra Sidik Tulang",
-    "venue": "Hak Cipta, Direktorat Jenderal Kekayaan Intelektual, Kementerian Hukum dan HAM RI",
+    "venue": "Directorate General of Intellectual Property, Indonesia",
     "year": 2025,
     "type": "Copyright",
     "role": "contributor",
     "authors": "Ema Rachmawati, Edward Ferdian, Nasywa Kamila, Athila Ramdani Saputra, M. Rifqi Dzaky Azhad, Aprilianza Muhammad Yusup, Dzaky Alfaris, Fathan Arya Maulana, Rafiq Labib, Muhammad Azriel Saputra, Elga Dina Pertiwi",
     "context": "Indonesian government copyright registration for the bone scan cancer-spread detection application, the software this body of research produced. Registration EC002025129592."
+  },
+  {
+    "title": "Multi-Task Hotspot and Skeleton Segmentation on Whole-Body Bone Scintigraphy with Uncertainty Quantification",
+    "venue": "2027 International Conference on Artificial Intelligence in Information and Communication (ICAIIC)",
+    "year": 2027,
+    "type": "Conference Paper (Under Review)",
+    "role": "author",
+    "authors": "M. Rifqi Dzaky Azhad, Ema Rachmawati, Edward Ferdian",
+    "context": "Conference submission under review."
   }
 ]
