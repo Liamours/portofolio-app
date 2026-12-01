@@ -62,14 +62,15 @@ p {
 }
 
 .btn--accent {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
 }
 
 .btn--accent:hover {
   background: var(--white);
   border-color: var(--white);
+  color: var(--ink);
 }
 
 .links {
@@ -90,7 +91,7 @@ p {
 }
 
 .links a:hover span {
-  color: var(--orange);
+  color: var(--accent-light);
 }
 
 @media (max-width: 820px) {

@@ -71,7 +71,7 @@ const iconFor = (label: string) => icons[label] ?? 'ph:link-bold'
   aspect-ratio: 1;
   border-radius: 50%;
   background: linear-gradient(160deg, var(--cyan-pale), var(--cyan));
-  box-shadow: 14px 14px 0 var(--orange);
+  box-shadow: 14px 14px 0 var(--accent);
   overflow: hidden;
 }
 
@@ -145,8 +145,8 @@ h1 {
 }
 
 .socials a:hover {
-  background: var(--orange);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--white);
   transform: translateY(-3px);
 }
 
@@ -174,7 +174,7 @@ h1 {
   height: 0.55rem;
   margin-left: -0.14rem;
   border-radius: 99px;
-  background: var(--orange);
+  background: var(--accent);
   animation: wheel 1.8s ease-in-out infinite;
 }
 
@@ -187,6 +187,6 @@ h1 {
 @media (max-width: 820px) {
   .hero { padding: 2rem 0 5.5rem; }
   .hero-grid { grid-template-columns: 1fr; gap: 2.2rem; }
-  .photo-wrap { box-shadow: 10px 10px 0 var(--orange); }
+  .photo-wrap { box-shadow: 10px 10px 0 var(--accent); }
 }
 </style>

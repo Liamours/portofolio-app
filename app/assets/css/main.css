@@ -7,7 +7,8 @@
   --teal-deep: #17393c;
   --cyan: #8cc7cf;
   --cyan-pale: #dcedef;
-  --orange: #ff6a00;
+  --accent: #a4414f;
+  --accent-light: #e8a3ae;
   --line: #cfe0e2;
   --font: 'Poppins', system-ui, sans-serif;
 }
@@ -60,7 +61,7 @@ ul {
 }
 
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -86,7 +87,7 @@ ul {
   width: 3.5rem;
   height: 5px;
   margin: 0.9rem auto 0;
-  background: var(--orange);
+  background: var(--accent);
   border-radius: 99px;
 }
 
@@ -106,9 +107,9 @@ ul {
 }
 
 .btn:hover {
-  background: var(--orange);
-  border-color: var(--orange);
-  color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
   transform: translateY(-2px);
 }
 
@@ -136,7 +137,7 @@ ul {
 
 .chip--open {
   background: transparent;
-  border: 1.5px solid var(--orange);
+  border: 1.5px solid var(--accent);
   color: var(--ink);
 }
 

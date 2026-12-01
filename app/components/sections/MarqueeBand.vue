@@ -48,7 +48,7 @@ const loop = computed(() => [...words.value, ...words.value, ...words.value, ...
   width: 0.7rem;
   height: 0.7rem;
   margin-top: -0.35rem;
-  background: var(--orange);
+  background: var(--accent-light);
   transform: rotate(45deg);
 }
 

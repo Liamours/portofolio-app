@@ -56,7 +56,7 @@ const navLinks = [
   height: 0.5rem;
   margin-left: 0.3rem;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent);
 }
 
 .nav-links {
@@ -79,7 +79,7 @@ const navLinks = [
 
 .nav-link:hover {
   color: var(--ink);
-  border-bottom-color: var(--orange);
+  border-bottom-color: var(--accent);
 }
 
 @media (max-width: 640px) {
