@@ -1,11 +1,12 @@
 <template>
-  <section id="contact" class="section contact">
-    <div class="container">
-      <div class="card">
+  <section id="contact" class="section section--dark">
+    <div class="container section-grid">
+      <h2 class="section-title">Contact</h2>
+
+      <div class="contact-body">
         <div>
-          <h2>Contact Me</h2>
-          <p>Available for internships and research collaborations. Medical imaging, ML engineering, full-stack deployment.</p>
-          <a v-if="email" :href="email" class="btn btn--accent">Send an email</a>
+          <p class="lead">I am available for internships and research collaborations in medical imaging, machine learning engineering and full-stack deployment.</p>
+          <a v-if="email" :href="email" class="btn btn--light">Send me an email</a>
         </div>
 
         <ul v-if="hero" class="links">
@@ -36,54 +37,46 @@ const iconFor = (label: string) => icons[label] ?? 'ph:link-bold'
 </script>
 
 <style scoped>
-.contact {
-  padding-bottom: 5.5rem;
-}
-
-.card {
+.contact-body {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 2.5rem;
-  align-items: center;
-  background: var(--teal-deep);
-  color: var(--white);
-  border-radius: 22px;
-  padding: 3rem;
+  align-items: start;
 }
 
-h2 {
-  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
-  margin-bottom: 0.8rem;
-}
-
-p {
-  color: #cfe3e5;
+.lead {
+  font-size: 1.1rem;
   margin-bottom: 1.6rem;
+  color: #dcdfe0;
 }
 
-.btn--accent {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--white);
-}
-
-.btn--accent:hover {
+.btn--light {
   background: var(--white);
   border-color: var(--white);
-  color: var(--ink);
+  color: var(--black);
+}
+
+.btn--light:hover {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--black);
 }
 
 .links {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 0.9rem;
+}
+
+.links li + li {
+  border-top: 1px solid #3a3d3f;
 }
 
 .links a {
   display: flex;
   align-items: center;
   gap: 0.9rem;
+  padding: 0.85rem 0;
   color: var(--white);
   text-decoration: none;
   font-weight: 500;
@@ -94,7 +87,7 @@ p {
   color: var(--accent-light);
 }
 
-@media (max-width: 820px) {
-  .card { grid-template-columns: 1fr; padding: 2rem 1.5rem; gap: 2rem; }
+@media (max-width: 860px) {
+  .contact-body { grid-template-columns: 1fr; gap: 2rem; }
 }
 </style>

@@ -1,26 +1,33 @@
 <template>
-  <section id="about" class="section about">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
-      <div v-if="about" class="about-grid">
+  <section id="about" class="section section--tint">
+    <div class="container section-grid">
+      <h2 class="section-title">About</h2>
+
+      <div v-if="about" class="about-body">
         <div class="about-text">
           <p>{{ about.bio }}</p>
-          <dl class="facts">
-            <div>
-              <dt>Studying</dt>
-              <dd>{{ about.institution }}</dd>
-            </div>
-            <div>
-              <dt>Graduation</dt>
-              <dd>{{ about.graduation }}</dd>
-            </div>
-            <div>
-              <dt>GPA</dt>
-              <dd>{{ about.gpa }}</dd>
-            </div>
-          </dl>
+          <table class="facts">
+            <tbody>
+              <tr>
+                <th scope="row">Degree program</th>
+                <td>{{ about.institution }}</td>
+              </tr>
+              <tr>
+                <th scope="row">Graduation</th>
+                <td>{{ about.graduation }}</td>
+              </tr>
+              <tr>
+                <th scope="row">GPA</th>
+                <td>{{ about.gpa }}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <img src="/images/ailab/ailab-coordinator.jpg" alt="The AI laboratory study group in matching jackets" class="about-photo" />
+
+        <figure class="about-figure">
+          <img src="/images/ailab/ailab-coordinator.jpg" alt="Five members of the AI laboratory study group standing in a row" width="900" height="1200" loading="lazy" />
+          <figcaption>The AI laboratory study group at Telkom University.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -31,16 +38,11 @@ const { data: about } = await useAbout()
 </script>
 
 <style scoped>
-.about {
-  padding-top: 6rem;
-  padding-bottom: 6.5rem;
-}
-
-.about-grid {
+.about-body {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
-  gap: 3.5rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 3rem;
+  align-items: start;
 }
 
 .about-text p {
@@ -48,40 +50,41 @@ const { data: about } = await useAbout()
 }
 
 .facts {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: 1rem 2rem;
-  margin-top: 1.8rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--line);
-}
-
-dt {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-
-dd {
-  font-weight: 600;
-}
-
-.about-photo {
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 62%;
-  border-radius: 28px;
-  filter: grayscale(1) contrast(1.05);
-  box-shadow: -12px 12px 0 var(--cyan);
+  margin-top: 1.8rem;
+  border-collapse: collapse;
+  background: var(--white);
 }
 
-@media (max-width: 820px) {
-  .about-grid { grid-template-columns: 1fr; gap: 2.4rem; }
-  .facts { grid-template-columns: 1fr 1fr; }
-  .about-photo { aspect-ratio: 4 / 3; }
+.facts th,
+.facts td {
+  text-align: left;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.facts th {
+  width: 11rem;
+  font-weight: 600;
+  background: var(--paper);
+}
+
+.about-figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .about-body { grid-template-columns: 1fr; gap: 2rem; }
+  .about-figure { max-width: 24rem; }
 }
 </style>

@@ -1,7 +1,7 @@
 <template>
   <nav class="navbar" aria-label="Sections">
     <div class="nav-inner">
-      <NuxtLink to="/" class="brand">Rifqi</NuxtLink>
+      <NuxtLink to="/" class="brand">M. Rifqi Dzaky Azhad</NuxtLink>
       <div class="nav-links">
         <NuxtLink v-for="link in navLinks" :key="link.href" :to="link.href" class="nav-link">
           {{ link.label }}
@@ -27,12 +27,12 @@ const navLinks = [
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  background: var(--white);
+  border-bottom: 1px solid var(--black);
 }
 
 .nav-inner {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0.8rem 1.5rem;
   display: flex;
@@ -43,20 +43,14 @@ const navLinks = [
 
 .brand {
   font-weight: 700;
-  font-size: 1.15rem;
-  color: var(--ink);
+  font-size: 0.98rem;
+  color: var(--black);
   text-decoration: none;
   white-space: nowrap;
 }
 
-.brand::after {
-  content: '';
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-left: 0.3rem;
-  border-radius: 50%;
-  background: var(--accent);
+.brand:hover {
+  color: var(--accent);
 }
 
 .nav-links {
@@ -78,11 +72,11 @@ const navLinks = [
 }
 
 .nav-link:hover {
-  color: var(--ink);
+  color: var(--black);
   border-bottom-color: var(--accent);
 }
 
-@media (max-width: 640px) {
-  .nav-inner { padding: 0.7rem 1.1rem; }
+@media (max-width: 760px) {
+  .nav-inner { padding: 0.7rem 1.1rem; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
 }
 </style>

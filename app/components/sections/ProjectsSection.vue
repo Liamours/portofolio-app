@@ -1,6 +1,6 @@
 <template>
-  <section id="projects" class="section projects">
-    <div class="container">
+  <section id="projects" class="section">
+    <div class="container section-grid">
       <h2 class="section-title">Projects</h2>
       <ul v-if="featured.length" class="project-list">
         <ProjectCard v-for="p in featured" :key="p.id" :project="p" />
@@ -20,14 +20,13 @@ const featured = computed<Project[]>(() =>
 </script>
 
 <style scoped>
-.projects {
-  padding-top: 5.5rem;
-}
-
 .project-list {
   list-style: none;
   padding-left: 0;
-  display: grid;
-  gap: 4.5rem;
+  margin-top: -2.2rem;
+}
+
+@media (max-width: 860px) {
+  .project-list { margin-top: 0; }
 }
 </style>

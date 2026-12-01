@@ -1,12 +1,12 @@
 <template>
-  <section id="skills" class="section skills">
-    <div class="container">
+  <section id="skills" class="section section--tint">
+    <div class="container section-grid">
       <h2 class="section-title">Skills</h2>
       <div class="groups">
-        <div v-for="group in skills" :key="group.category" class="group" :class="{ primary: group.priority === 'primary' }">
+        <div v-for="group in skills" :key="group.category" class="group">
           <h3>{{ group.category }}</h3>
-          <ul class="items">
-            <li v-for="item in group.items" :key="item">{{ item }}</li>
+          <ul class="items" :class="{ stacked: group.category === 'Certifications' }">
+            <li v-for="item in group.items" :key="item">{{ plainCredential(item) }}</li>
           </ul>
         </div>
       </div>
@@ -19,30 +19,20 @@ const { data: skills } = await useSkills()
 </script>
 
 <style scoped>
-.skills {
-  padding: 4.5rem 0;
-}
-
 .groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.6rem 3rem;
-  max-width: 900px;
-  margin: 0 auto;
+  gap: 2rem 3rem;
 }
 
 .group {
   padding-top: 0.9rem;
-  border-top: 2px solid var(--line);
-}
-
-.group.primary {
-  border-top-color: var(--teal);
+  border-top: 2px solid var(--black);
 }
 
 h3 {
-  font-size: 0.95rem;
-  margin-bottom: 0.7rem;
+  font-size: 0.98rem;
+  margin-bottom: 0.8rem;
 }
 
 .items {
@@ -50,21 +40,25 @@ h3 {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 
 .items li {
-  padding: 0.18rem 0.65rem;
-  border-radius: 6px;
-  border: 1.5px solid var(--line);
-  font-size: 0.82rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 3px;
+  border: 1px solid var(--black);
+  background: var(--white);
+  font-size: 0.84rem;
   font-weight: 500;
 }
 
-.primary .items li {
-  background: var(--cyan-pale);
-  border-color: var(--cyan-pale);
-  color: var(--teal-deep);
+.items.stacked {
+  flex-direction: column;
+}
+
+.items.stacked li {
+  border-color: var(--line);
+  width: 100%;
 }
 
 @media (max-width: 640px) {

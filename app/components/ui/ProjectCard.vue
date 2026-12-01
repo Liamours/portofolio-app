@@ -1,94 +1,75 @@
 <template>
-  <li class="project-card">
-    <NuxtLink :to="`/projects/${project.id}`" class="media" :aria-label="project.title">
-      <img v-if="project.images?.length" :src="project.images[0]" :alt="project.title" loading="lazy" />
-      <span v-else class="placeholder">{{ project.type }}</span>
+  <li class="project-card" :class="{ 'has-image': project.images?.length }">
+    <NuxtLink v-if="project.images?.length" :to="`/projects/${project.id}`" class="media" :aria-label="`Open ${project.title}`">
+      <img :src="project.images[0]" :alt="project.title" loading="lazy" />
     </NuxtLink>
 
     <div class="body">
+      <p class="label">{{ meta }}</p>
       <h3>{{ project.title }}</h3>
-      <p class="meta">
-        <span class="chip">{{ project.type }}</span>
-        <span v-if="project.status" class="chip chip--open">{{ project.status === 'in-progress' ? 'In Progress' : 'Planned' }}</span>
-        <span v-if="project.period" class="period">{{ project.period }}</span>
-      </p>
       <p class="summary">{{ project.summary }}</p>
-      <NuxtLink :to="`/projects/${project.id}`" class="btn">More info</NuxtLink>
+      <NuxtLink :to="`/projects/${project.id}`" class="btn btn--ghost">Read about this project</NuxtLink>
     </div>
   </li>
 </template>
 
 <script setup lang="ts">
 import type { Project } from '~/types/portfolio'
-defineProps<{ project: Project }>()
+
+const props = defineProps<{ project: Project }>()
+
+const typeLabels: Record<Project['type'], string> = {
+  research: 'Research project',
+  industrial: 'Industrial project',
+  software: 'Software project',
+}
+
+const meta = computed(() => {
+  const p = props.project
+  const status = p.status ? (p.status === 'in-progress' ? 'in progress' : 'planned') : ''
+  return [typeLabels[p.type], status, plainRange(p.period)].filter(Boolean).join(', ')
+})
 </script>
 
 <style scoped>
 .project-card {
   list-style: none;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 2.5rem;
-  align-items: center;
+  gap: 2rem;
+  padding: 2.2rem 0;
+  border-top: 1px solid var(--black);
 }
 
-.project-card:nth-child(even) .media { order: 2; }
+.project-card.has-image {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+}
 
 .media {
   display: block;
-  aspect-ratio: 4 / 3;
-  border-radius: 28px;
-  overflow: hidden;
-  background: var(--teal-deep);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.6rem;
 }
 
 .media img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.media:hover img {
-  transform: scale(1.04);
-}
-
-.placeholder {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  color: var(--cyan);
-  font-size: 1.6rem;
-  font-weight: 700;
-  text-transform: capitalize;
+  max-height: 22rem;
+  object-fit: contain;
 }
 
 h3 {
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.7rem 0 0.9rem;
-}
-
-.period {
-  font-size: 0.82rem;
-  color: var(--ink-soft);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  margin: 0.3rem 0 0.8rem;
 }
 
 .summary {
   color: var(--ink-soft);
-  font-size: 0.95rem;
   margin-bottom: 1.3rem;
 }
 
-@media (max-width: 820px) {
-  .project-card { grid-template-columns: 1fr; gap: 1.2rem; }
-  .project-card:nth-child(even) .media { order: 0; }
+@media (max-width: 860px) {
+  .project-card.has-image { grid-template-columns: 1fr; gap: 1.2rem; }
 }
 </style>

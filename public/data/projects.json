@@ -88,7 +88,7 @@
     "title": "Driver Behaviour Analysis and Fatigue Detection System",
     "type": "industrial",
     "period": "March 2025 – June 2026",
-    "institution": "Bandung Techno Park · Trans Track",
+    "institution": "Bandung Techno Park, Trans Track",
     "funding": "Funded industrial collaboration",
     "images": [
       "/images/transtrack/transtrack-normal.png",
@@ -185,7 +185,7 @@
     "title": "Deep Learning for Bird Sound Identification",
     "type": "research",
     "period": "November 2024 – December 2025",
-    "institution": "Telkom University · Universiti Malaysia Sarawak",
+    "institution": "Telkom University, Universiti Malaysia Sarawak",
     "images": [
       "/images/birdsound/birdsound-field-2025.jpg",
       "/images/birdsound/birdsound-team-2024.jpg"
@@ -300,7 +300,7 @@
     "title": "Automated Tuberculosis Detection and Timika Severity Scoring from Chest X-Rays",
     "type": "research",
     "period": "2026 – Present",
-    "institution": "Telkom University · Universitas Padjadjaran · RSUP Dr. Hasan Sadikin Bandung",
+    "institution": "Telkom University, Universitas Padjadjaran, RSUP Dr. Hasan Sadikin Bandung",
     "summary": "Implements the Timika chest X-ray severity score end to end, lung segmentation to per-zone opacification to cavity bonus, and builds the large, quality-checked chest X-ray corpus that scoring pipeline needed to exist.",
     "stats": [
       {
@@ -340,7 +340,7 @@
     "title": "Provider-Aware Contrastive Learning for B2B Travel Inventory",
     "type": "industrial",
     "period": "2026",
-    "institution": "Travlr Data Challenge · ICoICT 2026",
+    "institution": "Travlr Data Challenge, ICoICT 2026",
     "images": [
       "/images/travlr/travlr-title-slide.png",
       "/images/travlr/travlr-award-ceremony.png",
@@ -407,7 +407,7 @@
     "title": "Gated Mixture-of-Experts Fusion for Multimodal Deepfake Detection",
     "type": "research",
     "period": "2025 – Present",
-    "institution": "Telkom University · AI Lab Focused Group",
+    "institution": "Telkom University, AI Lab Focused Group",
     "summary": "Every segment reports which modality caught the fake. Audio-video forgeries route to the audio expert, video-only forgeries to the visual expert. Runs faster than real time on a consumer laptop GPU. Accepted at ICoDSA 2026.",
     "stats": [
       {

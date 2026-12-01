@@ -1,44 +1,35 @@
 <template>
   <section id="hero" class="hero">
     <div v-if="hero" class="container hero-grid">
-      <div class="photo-wrap">
-        <img src="/images/me.png" alt="M. Rifqi Dzaky Azhad" class="hero-photo" />
-      </div>
-
       <div class="hero-text">
-        <p class="hello">Hello, my name is</p>
         <h1>{{ hero.name }}</h1>
-        <p class="role">{{ role }}</p>
-        <p v-if="affiliation" class="affiliation">{{ affiliation }}</p>
+        <p class="role">{{ hero.title }}</p>
         <p v-if="hero.tagline" class="tagline">{{ hero.tagline }}</p>
 
         <div class="actions">
-          <a href="#projects" class="btn">See projects</a>
-          <a href="#contact" class="btn btn--ghost">Contact</a>
+          <a href="#projects" class="btn">View my projects</a>
+          <a href="#contact" class="btn btn--ghost">Get in touch</a>
         </div>
 
-        <ul class="socials">
+        <ul class="links">
           <li v-for="link in hero.links" :key="link.label">
-            <a :href="link.url" target="_blank" rel="noopener noreferrer" :aria-label="link.label" :title="link.label">
-              <Icon :name="iconFor(link.label)" size="22" />
+            <a :href="link.url" target="_blank" rel="noopener noreferrer">
+              <Icon :name="iconFor(link.label)" size="20" />
+              <span>{{ link.label }}</span>
             </a>
           </li>
         </ul>
       </div>
-    </div>
 
-    <a href="#about" class="scroll-hint" aria-label="Scroll to About">
-      <span class="mouse"><span class="wheel"></span></span>
-    </a>
+      <div class="photo-panel">
+        <img src="/images/me.png" alt="M. Rifqi Dzaky Azhad" class="hero-photo" width="1500" height="2000" />
+      </div>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
 const { data: hero } = await useHero()
-
-const parts = computed(() => (hero.value?.title ?? '').split(' · '))
-const role = computed(() => parts.value[0] ?? '')
-const affiliation = computed(() => parts.value[1] ?? '')
 
 const icons: Record<string, string> = {
   GitHub: 'ph:github-logo-fill',
@@ -51,142 +42,76 @@ const iconFor = (label: string) => icons[label] ?? 'ph:link-bold'
 
 <style scoped>
 .hero {
-  position: relative;
-  min-height: calc(100vh - 3.6rem);
-  display: flex;
-  align-items: center;
-  padding: 3rem 0 6rem;
+  padding: 4rem 0 4.5rem;
+  background: var(--white);
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 3.5rem;
   align-items: center;
-  gap: 3rem;
-}
-
-.photo-wrap {
-  justify-self: center;
-  width: min(420px, 78vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: linear-gradient(160deg, var(--cyan-pale), var(--cyan));
-  box-shadow: 14px 14px 0 var(--accent);
-  overflow: hidden;
-}
-
-.hero-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 8%;
-  transform: scale(1.18) translateY(6%);
-}
-
-.hero-text {
-  text-align: center;
-}
-
-.hello {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--ink-soft);
 }
 
 h1 {
-  font-size: clamp(2.4rem, 5.2vw, 3.8rem);
-  margin: 0.2rem 0 0.4rem;
+  font-size: clamp(2.5rem, 5.4vw, 4rem);
+  line-height: 1.05;
 }
 
 .role {
-  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
   font-weight: 600;
-  color: var(--teal);
-}
-
-.affiliation {
-  font-size: 0.95rem;
-  color: var(--ink-soft);
+  color: var(--teal-dark);
 }
 
 .tagline {
-  max-width: 34rem;
-  margin: 1rem auto 0;
-  font-size: 0.92rem;
+  max-width: 36rem;
+  margin-top: 1.2rem;
   color: var(--ink-soft);
 }
 
 .actions {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
   gap: 0.8rem;
-  margin-top: 1.6rem;
+  margin-top: 2rem;
 }
 
-.socials {
+.links {
   list-style: none;
   padding: 0;
   display: flex;
-  justify-content: center;
-  gap: 0.8rem;
-  margin-top: 1.4rem;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  margin-top: 1.8rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
 }
 
-.socials a {
-  display: grid;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 50%;
-  background: var(--teal-deep);
-  color: var(--white);
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 500;
+  font-size: 0.92rem;
 }
 
-.socials a:hover {
-  background: var(--accent);
-  color: var(--white);
-  transform: translateY(-3px);
+.photo-panel {
+  background: var(--teal-dark);
+  border-radius: 8px;
+  padding: 1.5rem 1.5rem 0;
+  overflow: hidden;
 }
 
-.scroll-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 1.6rem;
-  transform: translateX(-50%);
+.hero-photo {
+  width: 100%;
+  height: auto;
 }
 
-.mouse {
-  display: block;
-  width: 1.7rem;
-  height: 2.7rem;
-  border: 2px solid var(--ink);
-  border-radius: 99px;
-  position: relative;
-}
-
-.wheel {
-  position: absolute;
-  left: 50%;
-  top: 0.5rem;
-  width: 0.28rem;
-  height: 0.55rem;
-  margin-left: -0.14rem;
-  border-radius: 99px;
-  background: var(--accent);
-  animation: wheel 1.8s ease-in-out infinite;
-}
-
-@keyframes wheel {
-  0% { transform: translateY(0); opacity: 1; }
-  70% { transform: translateY(0.9rem); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
-}
-
-@media (max-width: 820px) {
-  .hero { padding: 2rem 0 5.5rem; }
+@media (max-width: 860px) {
+  .hero { padding: 2.5rem 0 3rem; }
   .hero-grid { grid-template-columns: 1fr; gap: 2.2rem; }
-  .photo-wrap { box-shadow: 10px 10px 0 var(--accent); }
+  .photo-panel { max-width: 22rem; }
 }
 </style>

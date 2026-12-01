@@ -3,14 +3,10 @@
     <NavBar />
 
     <main v-if="project" class="detail container">
-      <NuxtLink to="/#projects" class="btn btn--ghost back">Back to projects</NuxtLink>
+      <NuxtLink to="/#projects" class="btn btn--ghost back">Back to all projects</NuxtLink>
 
+      <p class="label">{{ meta }}</p>
       <h1>{{ project.title }}</h1>
-      <p class="meta">
-        <span class="chip">{{ project.type }}</span>
-        <span v-if="project.status" class="chip chip--open">{{ project.status === 'in-progress' ? 'In Progress' : 'Planned' }}</span>
-        <span v-if="project.period" class="period">{{ project.period }}</span>
-      </p>
       <p v-if="project.institution" class="note">{{ project.institution }}</p>
       <p v-if="project.funding" class="note">{{ project.funding }}</p>
 
@@ -28,23 +24,25 @@
         </li>
       </ul>
 
+      <h2>What I did</h2>
       <ul class="highlights">
         <li v-for="(h, i) in project.highlights" :key="i">{{ h }}</li>
       </ul>
 
+      <h2>Technology</h2>
       <ul class="stack">
-        <li v-for="s in project.stack" :key="s" class="chip">{{ s }}</li>
+        <li v-for="s in project.stack" :key="s">{{ s }}</li>
       </ul>
 
       <p class="links">
-        <a v-if="project.links?.github" :href="project.links.github" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
-        <a v-if="project.links?.demo" :href="project.links.demo" target="_blank" rel="noopener noreferrer" class="btn">Demo</a>
-        <a v-if="project.links?.paper" :href="project.links.paper" target="_blank" rel="noopener noreferrer" class="btn">Paper</a>
+        <a v-if="project.links?.github" :href="project.links.github" target="_blank" rel="noopener noreferrer" class="btn">Open the GitHub repository</a>
+        <a v-if="project.links?.demo" :href="project.links.demo" target="_blank" rel="noopener noreferrer" class="btn">Open the demo</a>
+        <a v-if="project.links?.paper" :href="project.links.paper" target="_blank" rel="noopener noreferrer" class="btn">Read the paper</a>
       </p>
     </main>
 
     <div v-else class="detail container">
-      <p>Project not found. <NuxtLink to="/">Go home</NuxtLink></p>
+      <p>This project does not exist. <NuxtLink to="/">Return to the home page.</NuxtLink></p>
     </div>
   </div>
 </template>
@@ -59,6 +57,19 @@ const project = computed<Project | null>(() =>
   projects.value?.find(p => p.id === route.params.id) ?? null
 )
 
+const typeLabels: Record<Project['type'], string> = {
+  research: 'Research project',
+  industrial: 'Industrial project',
+  software: 'Software project',
+}
+
+const meta = computed(() => {
+  const p = project.value
+  if (!p) return ''
+  const status = p.status ? (p.status === 'in-progress' ? 'in progress' : 'planned') : ''
+  return [typeLabels[p.type], status, plainRange(p.period)].filter(Boolean).join(', ')
+})
+
 useHead({
   title: computed(() => project.value ? `${project.value.title} | Rifqi` : 'Project')
 })
@@ -72,27 +83,27 @@ useHead({
 }
 
 .back {
-  padding: 0.45rem 1.1rem;
-  font-size: 0.8rem;
-  margin-bottom: 1.8rem;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.82rem;
+  margin-bottom: 2rem;
 }
 
 h1 {
   font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-top: 0.3rem;
 }
 
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.9rem 0 0.5rem;
+h2 {
+  font-size: 1.2rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--black);
 }
 
-.period,
 .note {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--ink-soft);
+  margin-top: 0.5rem;
 }
 
 .summary {
@@ -113,7 +124,9 @@ h1 {
 
 .images img {
   width: 100%;
-  border-radius: 18px;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
 
 .stats {
@@ -121,13 +134,14 @@ h1 {
   padding: 0;
   margin: 2rem 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 1rem;
 }
 
 .stats li {
-  background: var(--cyan-pale);
-  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
   padding: 1rem 1.1rem;
 }
 
@@ -135,16 +149,14 @@ h1 {
   display: block;
   font-size: 1.7rem;
   line-height: 1.1;
-  color: var(--teal-deep);
 }
 
 .stats span {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--ink-soft);
 }
 
 .highlights {
-  margin: 1.5rem 0;
   color: var(--ink-soft);
 }
 
@@ -157,8 +169,16 @@ h1 {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 1.8rem;
+  gap: 0.45rem;
+  margin-bottom: 2rem;
+}
+
+.stack li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--black);
+  border-radius: 3px;
+  font-size: 0.84rem;
+  font-weight: 500;
 }
 
 .links {

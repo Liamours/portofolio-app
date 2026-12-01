@@ -1,10 +1,10 @@
 <template>
-  <section id="experience" class="section experience">
-    <div class="container">
+  <section id="experience" class="section section--tint">
+    <div class="container section-grid">
       <h2 class="section-title">Experience</h2>
       <ol class="timeline">
         <li v-for="(item, i) in portfolioItems" :key="i" class="entry">
-          <p class="period">{{ item.period }}</p>
+          <p class="period">{{ plainRange(item.period) }}</p>
           <div>
             <h3>{{ item.role }}</h3>
             <p class="org">{{ item.organization }}</p>
@@ -27,15 +27,8 @@ const portfolioItems = computed(() =>
 </script>
 
 <style scoped>
-.experience {
-  background: var(--cyan-pale);
-  padding: 4.5rem 0;
-}
-
 .timeline {
   list-style: none;
-  max-width: 860px;
-  margin: 0 auto;
   padding: 0;
 }
 
@@ -44,22 +37,22 @@ const portfolioItems = computed(() =>
   grid-template-columns: 9.5rem minmax(0, 1fr);
   gap: 1.5rem;
   padding: 1.6rem 0;
-  border-top: 1px solid var(--teal);
+  border-top: 1px solid var(--black);
 }
 
-.entry:last-child {
-  border-bottom: 1px solid var(--teal);
+.entry:first-child {
+  padding-top: 0;
+  border-top: none;
 }
 
 .period {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: var(--teal);
-  padding-top: 0.2rem;
+  color: var(--teal-dark);
 }
 
 h3 {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
 .org {
