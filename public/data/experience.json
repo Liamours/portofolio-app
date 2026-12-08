@@ -163,12 +163,22 @@
     "portfolio": false
   },
   {
+    "role": "3rd Place, LOGIKA UI 2026 University Essay Competition",
+    "organization": "LOGIKA UI (National Competition)",
+    "period": "2026",
+    "type": "competition",
+    "highlights": [
+      "Placed third in the national university essay competition organized by LOGIKA UI."
+    ],
+    "portfolio": true
+  },
+  {
     "role": "Team Leader, 2nd Winner, GEMASTIK 2026 Scientific Paper Division",
     "organization": "GEMASTIK, Pagelaran Mahasiswa Nasional Bidang TIK (National Competition)",
     "period": "2026",
     "type": "competition",
     "highlights": [
-      "Led team nopropaganda to 2nd place in the Karya Tulis Ilmiah (scientific paper) division at the national final, hosted by BINUS on 10 to 13 November 2026."
+      "Led the team to 2nd place in the Karya Tulis Ilmiah (scientific paper) division at the national final, hosted by BINUS on 10 to 13 November 2026, with a paper on audio-visual deepfake detection."
     ],
     "portfolio": true
   },

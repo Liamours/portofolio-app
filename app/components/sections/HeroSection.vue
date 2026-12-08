@@ -34,6 +34,7 @@ const { data: hero } = await useHero()
 const icons: Record<string, string> = {
   GitHub: 'ph:github-logo-fill',
   LinkedIn: 'ph:linkedin-logo-fill',
+  ORCID: 'simple-icons:orcid',
   Email: 'ph:envelope-simple-fill',
   Certificates: 'ph:certificate-fill',
 }

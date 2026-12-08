@@ -47,7 +47,7 @@ public/
 
 ## Data
 
-`public/data/*.json` is generated from `information/` by `repositories/document_builder` (`npm run build`); edit the sources there, not here. The files stay in this repo because Vercel builds from git.
+`public/data/*.json` is generated from `information/` by `../document_builder` (`npm run build`); edit the sources there, not here. The files stay in this repo because Vercel builds from git.
 
 ## Dev
 
