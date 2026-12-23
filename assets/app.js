@@ -24,7 +24,7 @@ globalThis.portfolio = {
   open(url) {
     const link = document.createElement('a')
     link.href = url
-    if (url.endsWith('/portfolio.pdf')) link.download = 'Rifqi-Azhad-Portfolio.pdf'
+    if (url.endsWith('/portfolio.pdf')) link.download = 'M-Rifqi-Dzaky-Azhad-Portfolio.pdf'
     else if (!url.startsWith('mailto:')) Object.assign(link, { target: '_blank', rel: 'noopener' })
     link.click()
   },

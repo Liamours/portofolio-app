@@ -1,32 +1,66 @@
-# Rifqi Azhad’s portfolio
+# M. Rifqi Dzaky Azhad’s portfolio
 
-The site has two versions built from the same data.
+Source of [portofolio-app-puce.vercel.app](https://portofolio-app-puce.vercel.app/), my portfolio in modelling, computer vision and medical imaging. The site is written in Rust and drawn in the browser with [GPUI](https://github.com/zed-industries/gpui), the interface framework of the Zed editor.
 
-- `web/` draws the pages with [GPUI](https://github.com/zed-industries/gpui) on one canvas, compiled to WebAssembly.
-- `src/` writes HTML pages with Maud. They load first and stay under the canvas for search engines and screen readers. `assets/app.js` shows the canvas after its first frame.
+## How it works
 
-The HTML version stays open without WebGPU or WebGL2 and when the browser asks to save data. It returns when the reader presses Tab or Ctrl+F, because GPUI 0.3 has no page search or screen reader support in browsers.
+| Part | Purpose |
+|---|---|
+| `web/` | GPUI pages, compiled to WebAssembly and drawn on one canvas |
+| `src/` | HTML pages, written with [Maud](https://maud.lambda.xyz/) |
+| `assets/app.js` | Loader that shows the GPUI pages after their first frame |
+| `public/data/` | Text of both versions, as JSON |
+| `assets/` | Images, patterns, fonts and styles |
 
-## Build and preview
+The HTML pages load first and stay under the canvas for search engines and screen readers. They remain visible in a browser without WebGPU or WebGL2, or with data saving turned on. Pressing Tab or Ctrl+F also brings them back, because GPUI 0.3 has no page search or screen reader support in browsers.
 
-Use stable Rust with support for the 2024 edition. Run these commands from the repository root.
+## Build
+
+Install stable Rust, then run these commands from the repository root.
 
 ```sh
 rustup target add wasm32-unknown-unknown
 cargo install --locked wasm-bindgen-cli --version 0.2.130
 ./scripts/build.sh
+```
+
+The site is written to `dist/`. Serve that folder at the root of a domain, for example with BusyBox:
+
+```sh
 busybox httpd -f -p 127.0.0.1:4167 -h dist
 ```
 
-Open [the preview](http://127.0.0.1:4167/). Serve `dist/` at the domain root so the asset URLs and project links resolve. Start a release build in a clean output directory. For Vercel, copy `dist/` to `.vercel/output/static/` and `vercel-output.json` to `.vercel/output/config.json`, then run `vercel deploy --prebuilt --prod`. `vercel.json` stops Vercel from building pushes, because the Rust build runs before the upload.
+Open [127.0.0.1:4167](http://127.0.0.1:4167/) to view it. The portfolio PDF is not in this repository, so the download button needs your own file at `assets/portfolio.pdf` before the build.
 
-On this machine, `./scripts/build-local.sh` builds with the project’s offline Rust toolchain. With the preview running, run `node tests/gpui.cjs`, `node tests/links.cjs` and `node tests/layout.cjs` with Playwright available and `CHROMIUM` set to a Chromium executable. `gpui.cjs` checks the canvas version. The other two check the HTML version. Run `uv run --no-project tests/test_glyphs.py` after changing text to confirm that the fonts have every character. The `wasm-bindgen-cli` version must match `web/Cargo.lock`. Serve `.wasm` as `application/wasm` with compression: the app is 11.9 MB, or 3.9 MB with gzip.
+## Edit
 
-## Update the site
+- Change the text in `public/data/`. A project’s `id` sets its address.
+- Change the GPUI layout in `web/src/home.rs` and `web/src/project.rs`. Colours and shared elements are in `web/src/ui.rs`.
+- Change the HTML layout in `src/main.rs` and `assets/site.css`. Keep the two versions alike.
+- Keep the `wasm-bindgen-cli` version equal to the `wasm-bindgen` version in `web/Cargo.lock`.
 
-- Edit the selected projects, paper groups, experience and awards in `information/site/showcase.json` in the portfolio workspace. Run `node sync.js` inside the sibling document builder to refresh `public/data/`.
-- Project IDs define the URLs. A paper’s optional `project` value preserves a previous project URL by pointing it to the matching paper.
-- Keep visual assets under `assets/`. The typeface licence is in `assets/fonts/OFL.txt`. The illustrations come from the December portfolio.
-- The build reads the general edition in the local workspace. On another machine, put the approved PDF at `assets/portfolio.pdf` before building to enable the download. This file is ignored by Git.
-- Rebuild after edits. The HTML renderer lives in `src/main.rs`, its icons in `src/art.rs` and its styles in `assets/site.css`. The GPUI pages live in `web/src/home.rs` and `web/src/project.rs`, with shared colours and elements in `web/src/ui.rs`. Apply a layout change to both versions.
-- `scripts/prepare_media.py` writes the GPUI fonts and the images copied from the portfolio workspace.
+## Test
+
+The browser tests need Node.js, [Playwright](https://playwright.dev/) and the site running on port 4167. Set `CHROMIUM` to use a specific browser file.
+
+| Command | Checks |
+|---|---|
+| `node tests/gpui.cjs` | GPUI start, menu, history, keyboard, touch and every project page |
+| `node tests/links.cjs` | Links and the PDF download without JavaScript |
+| `node tests/layout.cjs` | HTML layout from 320 to 1920 pixels |
+| `uv run --with fonttools tests/test_glyphs.py` | A glyph in the GPUI fonts for every character |
+
+## Deploy
+
+Vercel serves a build made beforehand, and `vercel.json` turns off builds from pushes.
+
+```sh
+mkdir -p .vercel/output/static
+cp -r dist/. .vercel/output/static/
+cp vercel-output.json .vercel/output/config.json
+vercel deploy --prebuilt --prod
+```
+
+## Licences
+
+IBM Plex Sans is used under the [SIL Open Font License](assets/fonts/OFL.txt). Logos belong to their owners.

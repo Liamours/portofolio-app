@@ -13,7 +13,7 @@ for(const page of pages){
  }
  if(!page){
  let [download]=await Promise.all([p.waitForEvent("download"),p.locator('[download]').click()])
- assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(require('node:path').resolve(__dirname,'../../..')+'/portofolio/documents/portofolio/rifqi-portofolio-261215.pdf'))
+ assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync('dist/assets/portfolio.pdf'))
  }
  for(let u of await p.locator('a,link,img').evaluateAll(el=>el.map(e=>e.href||e.src)))if(u.startsWith(base))links.add(u)
 }

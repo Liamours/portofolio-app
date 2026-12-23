@@ -174,7 +174,7 @@ impl Portfolio {
                     .text_size(px(20.))
                     .font_weight(FontWeight::BOLD)
                     .child(picture("logo.svg").size(px(30.)))
-                    .child("Rifqi Azhad")
+                    .child("M. Rifqi Dzaky Azhad")
                     .on_click(cx.listener(|this, _, _, cx| {
                         if this.page != Page::Home {
                             this.go("/", cx);

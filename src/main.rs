@@ -59,7 +59,7 @@ impl Site {
            body id="top" {
             a.skip href="#main" {"Skip to content"}
             header {div.wrap.bar {
-             a.wordmark href="/" {img src="/favicon.svg" width="31" height="31" alt="";"Rifqi Azhad"}
+             a.wordmark href="/" {img src="/favicon.svg" width="31" height="31" alt="";"M. Rifqi Dzaky Azhad"}
              nav aria-label="Main" { @for (id,label) in [("work","Work"),("research","Research"),("experience","Experience"),("awards","Awards")] { a href=(format!("/#{id}")) {(label)} } }
              a.get href="#contact" {"Get in touch" (art::arrow())}
             }}
@@ -81,7 +81,7 @@ impl Site {
           div.location {(focus.replace("Computer Vision","Computer Vision").replace("Medical Imaging","Medical Imaging"))}
           p {(intro)}
           div.actions{
-           @if has_portfolio {a.primary href="/assets/portfolio.pdf" download="Rifqi-Azhad-Portfolio.pdf"{(art::download()) "Download portfolio"}}
+           @if has_portfolio {a.primary href="/assets/portfolio.pdf" download="M-Rifqi-Dzaky-Azhad-Portfolio.pdf"{(art::download()) "Download portfolio"}}
            a.secondary href=(self.link("GitHub")){(art::github()) "GitHub" (art::arrow())}
           }
         }
