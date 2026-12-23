@@ -30,3 +30,12 @@ private/
 
 .vercel
 temp/
+
+# Rust and static site output
+/target/
+/assets/portfolio.pdf
+
+.venv/
+.uv/
+/archive/
+/target-web/

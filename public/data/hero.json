@@ -1,7 +1,7 @@
 {
   "name": "M. Rifqi Dzaky Azhad",
-  "title": "Medical imaging and industrial AI at Telkom University",
-  "tagline": "I build deep learning systems for medical imaging and for industry. My bone scan pipeline is published in Knowledge-Based Systems, and my inference service runs on live mining fleet dashcams.",
+  "title": "Modelling / Computer Vision / Medical Imaging",
+  "tagline": "I study Informatics at Telkom University. I’m building Telplastina, an offline app for reviewing bone scans, and Telrax, a platform for chest X-ray analysis.",
   "links": [
     {
       "label": "GitHub",

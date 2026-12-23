@@ -12,9 +12,9 @@
       "/images/nusa-aves/nusa-aves-pipeline.png",
       "/images/birdsound/birdsound-field-2025.jpg"
     ],
-    "summary": "The second app. The first one needed a server to run the model, which is useless in a forest. This one runs the classifier on the phone itself, no connection required. Finalist at BRIN AIDeaNation 2026, 1 of 80 teams selected nationally.",
+    "summary": "NUSA Aves identifies bird calls offline on a phone. Our team was one of 80 finalists at BRIN AIDeaNation 2026.",
     "highlights": [
-      "Team leader and AI engineer: built the classifier, the inference server, and the CLI.",
+      "I led the team and built the classifier, the inference server and the command-line tool.",
       "Re-architected from the earlier server-dependent app to on-device inference, so the classifier runs offline where the birds are rather than where the network is.",
       "A recording is split into 3-second segments, each classified independently, and the species assigned by majority vote across segments above a 0.5 confidence threshold.",
       "Ships as a self-contained Docker image and as a Flutter app across four screens: home, live detection, species detail, and history.",
@@ -232,12 +232,12 @@
     "type": "research",
     "period": "2026 – Present",
     "institution": "Telkom University",
-    "summary": "Five AI modules in one CXR system: classification, organ segmentation, report generation, VQA, visual grounding. Ships as both a web app and a desktop app.",
+    "summary": "I redesigned the Telrax web app for chest X-ray analysis and set up automated browser tests with Playwright.",
     "highlights": [
       "Pathology classification using models fine-tuned on chest X-ray datasets.",
       "Organ segmentation covering right lung, left lung, and heart, outputting masks and annotated overlays from DICOM inputs.",
       "Report generation producing structured clinical findings and impressions from CXR images.",
-      "Backend: FastAPI, PostgreSQL, Redis, Docker Compose; AI modules served as microservices.",
+      "Backend: FastAPI, PostgreSQL, Redis, Docker Compose; models served as microservices.",
       "Interactive report editor with doctor-editable findings, probability bars, and canvas annotation tools."
     ],
     "stack": [
@@ -254,7 +254,7 @@
       "Docker"
     ],
     "featured": true,
-    "narrative": "Reading a chest X-ray involves multiple simultaneous tasks: identifying pathologies, locating organs, generating a structured report, and answering clinical questions. This project builds a five-module platform where each task is a separate AI module, delivered together as a unified clinical tool for radiologist-assisted diagnosis."
+    "narrative": "Telrax brings classification, organ segmentation, report generation, visual question answering and grounding into a single workspace."
   },
   {
     "id": "tb-lesion-localization",
@@ -293,7 +293,10 @@
       "DenseNet121"
     ],
     "featured": false,
-    "narrative": "A TB screening model is only as trustworthy as the data it learned from. Before training anything, this project audited five public datasets against a reproducibility checklist and found a labeling bug that had been silently reassigning positive cases between sources, an error that made one dataset look almost entirely negative and hid the fact that another was a straight copy of a third. The detection pipeline built on the corrected data compares 17 architectures rather than picking one and assuming it generalizes."
+    "narrative": "A TB screening model is only as trustworthy as the data it learned from. Before training anything, this project audited five public datasets against a reproducibility checklist and found a labeling bug that had been silently reassigning positive cases between sources, an error that made one dataset look almost entirely negative and hid the fact that another was a straight copy of a third. The detection pipeline built on the corrected data compares 17 architectures rather than picking one and assuming it generalizes.",
+    "links": {
+      "github": "https://github.com/Liamours/research-cxr-localization"
+    }
   },
   {
     "id": "tb-timika-severity",
@@ -333,7 +336,10 @@
       "Grad-CAM"
     ],
     "featured": false,
-    "narrative": "A severity score is only useful if it can be computed automatically at the scale a hospital actually needs. This project implements the Timika scoring method end to end on top of a benchmarked lung-segmentation model, and along the way builds and verifies the chest X-ray corpus the scoring pipeline runs on, since no existing public dataset carried the zone-level labels the method requires."
+    "narrative": "A severity score is only useful if it can be computed automatically at the scale a hospital actually needs. This project implements the Timika scoring method end to end on top of a benchmarked lung-segmentation model, and along the way builds and verifies the chest X-ray corpus the scoring pipeline runs on, since no existing public dataset carried the zone-level labels the method requires.",
+    "links": {
+      "github": "https://github.com/Liamours/timika30k-dataset"
+    }
   },
   {
     "id": "travlr-embeddings",
@@ -346,7 +352,7 @@
       "/images/travlr/travlr-award-ceremony.png",
       "/images/travlr/travlr-1st-winner-certificate.jpg"
     ],
-    "summary": "Four providers, 3.69 million accommodation records, and a five-star rating that means something different depending on who sent it. 1st Winner, ICoICT 2026 Challenge.",
+    "summary": "I trained a model on 3.69 million listings from four providers to group hotels by destination and quality. Our team won the Travlr Data Challenge.",
     "stats": [
       {
         "value": "1st",
@@ -385,7 +391,7 @@
     "type": "research",
     "period": "2025 – Present",
     "institution": "Telkom University",
-    "summary": "Grad-CAM tells you where the model looked. This system tells you what it found, in words a radiologist can actually use.",
+    "summary": "I paired image regions with text to study how models describe findings on a chest X-ray.",
     "highlights": [
       "Three-module pipeline: anomaly detection, visual-text alignment, and structured clinical report generation.",
       "Explanation quality evaluated directly by radiologists on a 100-case gold-standard subset, not only BLEU or BERTScore.",
@@ -451,7 +457,7 @@
     "type": "software",
     "period": "August 2023 – May 2024",
     "institution": "Central Computer Improvement (CCI), Telkom University",
-    "summary": "Multi-class text sentiment classifier (positive, neutral, negative) built as a final project for the CCI Data Research Division.",
+    "summary": "For my final CCI project, I compared six models for classifying text as positive, neutral or negative.",
     "highlights": [
       "Compared LSTM, GRU, BERT, LightGBM, XGBoost, and CatBoost on the same dataset.",
       "Achieved 70% accuracy, improved iteratively through embedding and architecture experiments."
@@ -474,7 +480,7 @@
     "title": "Retogen: Article Management Platform",
     "type": "software",
     "period": null,
-    "summary": "Full-stack web platform for publishing and moderating tech-review articles, built as a production-grade system with complete test coverage.",
+    "summary": "Retogen lets editors publish and moderate technology reviews. Readers can rate articles and reply to one another in nested threads.",
     "highlights": [
       "JWT authentication with user and admin roles; full article lifecycle including image upload with format validation.",
       "Hierarchical nested comments and 1–5 star ratings.",
@@ -494,10 +500,10 @@
   },
   {
     "id": "anothem",
-    "title": "Anothem: Desktop AI Storytelling Engine",
+    "title": "Anothem",
     "type": "software",
     "period": null,
-    "summary": "Local LLM desktop application for AI-assisted creative writing, designed to run entirely on consumer hardware with no cloud dependency.",
+    "summary": "A desktop writing tool that runs language models locally and keeps a running summary of long stories.",
     "highlights": [
       "Runs multiple local LLMs, including a custom recurrent model, entirely on consumer hardware with no cloud required.",
       "Token-streamed UI with background incremental summarization to maintain context across long writing sessions.",
@@ -517,7 +523,7 @@
     "title": "Real-Time AR Face Filter App",
     "type": "software",
     "period": null,
-    "summary": "Browser-based augmented reality app demonstrating live face-tracking overlays, developed to increase engagement for a local UMKM churos business.",
+    "summary": "A browser app that tracks facial landmarks and places animated filters over live video for a local churros business.",
     "highlights": [
       "Runs at 10 FPS on Streamlit Cloud with no local installation: face detection and 3 animated overlays.",
       "WebRTC live video with server-side overlay compositing applied per frame.",

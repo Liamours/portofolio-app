@@ -1,0 +1,1 @@
+{"version":3,"routes":[{"src":"^/projects/([a-z0-9-]+)/?$","dest":"/projects/$1/index.html"},{"handle":"filesystem"}]}

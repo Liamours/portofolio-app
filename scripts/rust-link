@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+if [[ "$1" = -flavor ]]; then shift 2; fi
+L=/usr/lib/x86_64-linux-gnu
+dir="$(dirname "$CARGO_HOME")"
+extra=()
+case " $* " in
+*" -shared "*) ;;
+*) extra=("$L/Scrt1.o" --dynamic-linker=/lib64/ld-linux-x86-64.so.2) ;;
+esac
+exec "$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld" -flavor gnu -L "$dir/lib" -L "$L" "${extra[@]}" "$L/crti.o" "$@" "$L/crtn.o"
