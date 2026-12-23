@@ -6,7 +6,7 @@ defineProps({ paper: { type: Object, required: true } })
 
 <template>
   <article :id="paper.project" class="paper">
-    <img :src="`/images/${paper.image}`" :alt="paper.alt" loading="lazy">
+    <div class="picture"><img :src="`/images/${paper.image}`" :alt="paper.alt" loading="lazy"></div>
     <div>
       <div class="meta">{{ paper.venue }} {{ paper.year }} / {{ paper.credit }}</div>
       <h4>
@@ -20,8 +20,11 @@ defineProps({ paper: { type: Object, required: true } })
 </template>
 
 <style scoped>
-.paper{display:grid;grid-template-columns:28% 1fr;gap:4%;position:relative;margin-top:28px}
-img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:4px}
+.paper{display:grid;grid-template-columns:32% 1fr;gap:4%;align-items:center;position:relative;margin-top:32px}
+.picture{display:grid;place-items:center;aspect-ratio:1.6;overflow:hidden;border-radius:4px;background:var(--pattern) center/cover}
+img{width:80%;aspect-ratio:1.5;object-fit:cover;border:4px solid white;border-radius:3px;box-shadow:0 10px 26px #0006;transform:rotate(-2.5deg);transition:transform .3s}
+.paper:nth-of-type(even) img{transform:rotate(2.5deg)}
+.paper:hover img{transform:scale(1.04)}
 .meta{text-transform:none;letter-spacing:-.01em}
 h4{font-size:clamp(21px,1.65vw,26px);line-height:1.25;letter-spacing:-.028em;margin:8px 0 10px;max-width:53ch;text-wrap:pretty}
 h4 a:after{content:"";position:absolute;inset:0}
