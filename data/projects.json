@@ -74,7 +74,7 @@
     "kind": "Engineering",
     "summary": "A desktop app for reviewing bone scans without sending them to an external server.",
     "text": [
-      "I built the app with Rust and Vue. It runs on the researcher’s own computer and shows the front and back views side by side.",
+      "I built the whole app in Rust. It runs on the researcher’s own computer and shows the front and back views side by side.",
       "Researchers can correct bone outlines, compare scores by region and export a report. The first image is a preview of version 2.2."
     ],
     "images": [
