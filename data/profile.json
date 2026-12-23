@@ -1,0 +1,33 @@
+{
+  "name": "M. Rifqi Dzaky Azhad",
+  "focus": "Modelling / Computer Vision / Medical Imaging",
+  "intro": "I study Informatics at Telkom University. I’m building Telplastina, an offline app for reviewing bone scans, and Telrax, a platform for chest X-ray analysis.",
+  "location": "Bandung, Indonesia",
+  "education": {
+    "school": "Telkom University",
+    "degree": "Bachelor of Informatics",
+    "text": "I received the Beasiswa Unggulan scholarship in 2023 and expect to graduate in May 2027."
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Liamours"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/rifqiazhad0210/"
+    },
+    {
+      "label": "ORCID",
+      "url": "https://orcid.org/0009-0009-8448-9678"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:rifqiazhad21@gmail.com"
+    },
+    {
+      "label": "Certificates",
+      "url": "https://t.ly/MPcDg"
+    }
+  ]
+}

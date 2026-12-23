@@ -1,41 +1,21 @@
-# Nuxt dev/build outputs
-.output
-.data
-.nuxt
-.nitro
-.cache
-dist
+# Dependencies and build output
+node_modules/
+dist/
+temp/
+.vercel/
 
-# Node dependencies
-node_modules
+# Copied in by the document builder
+/public/assets/portfolio.pdf
 
-# Logs
-logs
+# Logs, system files and editors
 *.log
-
-# Misc
 .DS_Store
-.fleet
-.idea
+.idea/
 
-# Local env files
+# Private
 .env
 .env.*
 !.env.example
-
-# Never push
-context/
 .claude/
+context/
 private/
-
-.vercel
-temp/
-
-# Rust and static site output
-/target/
-/assets/portfolio.pdf
-
-.venv/
-.uv/
-/archive/
-/target-web/

@@ -1,0 +1,43 @@
+/* Classes used by more than one component. */
+.wrap{max-width:1280px;width:calc(100% - 2 * var(--gutter));margin:auto}
+.skip,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:root[data-mode=light] .on-dark,:root:not([data-mode=light]) .on-light{display:none}
+.meta{font-size:.87rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+
+.actions,.actions a,.section-head{display:flex;align-items:center}
+.actions{gap:15px;flex-wrap:wrap;margin-top:33px}
+.actions a{font-size:16px;line-height:1;font-weight:600;min-height:49px;padding:0 21px;gap:11px;border-radius:28px;letter-spacing:-.02em}
+.primary{background:#15554e;color:white}
+.primary:hover{background:#093b35}
+.secondary{border:1px solid var(--edge)}
+.secondary:hover{background:var(--tint)}
+.secondary svg:last-child{width:17px;height:17px}
+
+.band{padding-block:clamp(56px,5.5vw,88px);border-top:1px solid var(--line)}
+.section-head{justify-content:space-between}
+.section-head,.band>h2{margin-bottom:36px}
+
+.row{display:grid;grid-template-columns:22% 30% 40%;gap:4%;border-top:1px solid var(--line);padding:34px 0}
+.row h3{font-size:24px;line-height:1.19}
+.row strong{display:block;color:var(--soft);margin-top:9px;font-size:17px}
+
+.archive{margin-top:44px;border-top:1px solid var(--line)}
+.archive summary{font-size:22px;letter-spacing:-.03em;font-weight:600;cursor:pointer;padding:20px 0}
+.archive a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:17px 0;border-top:1px solid var(--line);font-size:18px}
+.archive a:hover{text-decoration:underline}
+.archive p{margin:0 0 16px}
+
+@media(max-width:950px){
+ .actions{gap:10px}
+ .actions a{padding:0 14px;font-size:15px}
+ .row{gap:3%;grid-template-columns:21% 31% 42%}
+}
+@media(max-width:760px){
+ .actions a{padding:0 15px;font-size:14px;gap:8px}
+ .section-head{align-items:flex-start;flex-wrap:wrap;gap:22px;margin-bottom:24px}
+ .row{grid-template-columns:100%;gap:14px;padding:28px 0}
+}
+@media(max-width:390px){
+ .actions a{padding:0 11px;gap:6px;font-size:13px}
+ .secondary svg:last-child{display:none}
+}

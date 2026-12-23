@@ -1,0 +1,30 @@
+[
+  {
+    "name": "GEMASTIK - Divisi VII",
+    "year": "2026",
+    "prize": "National silver",
+    "image": "awards/gemastik.webp",
+    "text": "I led team nopropaganda in BELMAWA’s national scientific writing competition. We studied how to detect manipulated audio and video."
+  },
+  {
+    "name": "Travlr Data Challenge",
+    "year": "2026",
+    "prize": "First place",
+    "image": "awards/travlr.webp",
+    "text": "Hilya Tsaniya and I compared hotel listings across booking sites to help new travel partners choose their initial inventory."
+  },
+  {
+    "name": "LOGIKA UI",
+    "year": "2026",
+    "prize": "Third place",
+    "image": "awards/logika.webp",
+    "text": "Farhan Hamzah and I developed ClassCover to flag several possible diagnoses on one ECG. We set a separate threshold for each diagnosis."
+  },
+  {
+    "name": "CCI Summit",
+    "year": "2024",
+    "prize": "Third place",
+    "image": "awards/cci.webp",
+    "text": "Our team, Ferret Forecaster, used financial records to estimate income in the data research competition."
+  }
+]

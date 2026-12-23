@@ -1,0 +1,74 @@
+[
+  {
+    "role": "Student Staff",
+    "period": "November 2026 to Present",
+    "place": "CoE Biomedical & Healthcare Technology",
+    "text": "I develop the research centre’s website and a content editor for its staff."
+  },
+  {
+    "role": "Assistant Lecturer, Computer Vision",
+    "period": "September 2026 to Present",
+    "place": "School of Informatics, Telkom University",
+    "text": "I advise student teams on their computer vision projects and grade their work."
+  },
+  {
+    "role": "Research Assistant, Tuberculosis Chest X-Rays",
+    "period": "July 2026 to December 2026",
+    "place": "RC3ID, Universitas Padjadjaran",
+    "text": "I train and test models that locate tuberculosis lesions on chest X-rays."
+  },
+  {
+    "place": "Telkom University",
+    "text": "I study how to reduce contradictory findings when a model classifies chest X-rays.",
+    "role": "Research Assistant, Chest X-Ray Analysis",
+    "period": "2026 to Present"
+  },
+  {
+    "place": "BHT Nexus",
+    "text": "I built a publication dashboard and document search for the biomedical research centre.",
+    "role": "Dashboard Automation Specialist",
+    "period": "June 2026 to October 2026"
+  },
+  {
+    "place": "HUMIC Engineering",
+    "text": "I automated data entry for a review of methods used to assess student mental health.",
+    "role": "Data Scientist Intern",
+    "period": "April 2026 to June 2026"
+  },
+  {
+    "place": "Trans Track",
+    "text": "I built the inference service and a video review tool for driver fatigue alerts.",
+    "role": "AI Engineer Intern",
+    "period": "March 2025 to June 2026"
+  },
+  {
+    "place": "AI Lab, Telkom University",
+    "text": "I taught image and language analysis and supervised student projects from proposal to demonstration.",
+    "role": "Study Group Coordinator",
+    "period": "June 2025 to February 2026"
+  },
+  {
+    "role": "DigiStar Speaker",
+    "period": "July 2025",
+    "place": "Digital Application Camp",
+    "text": "I taught participants to classify hand signs from photographs."
+  },
+  {
+    "place": "Telkom University",
+    "text": "I trained a bird call classifier and tested the recording application in Indonesia and Malaysia.",
+    "role": "Research Assistant, Bird Sound Identification",
+    "period": "November 2024 to December 2025"
+  },
+  {
+    "place": "Telkom University",
+    "text": "I annotated bone scans with guidance from nuclear medicine physicians and wrote the software to analyse them.",
+    "role": "Research Assistant, Whole-Body Bone Scintigraphy",
+    "period": "August 2024 to February 2025"
+  },
+  {
+    "place": "AI Lab, Telkom University",
+    "text": "I led a team that trained a model to identify tomato diseases from leaf photographs.",
+    "role": "Study Group Member",
+    "period": "October 2024 to February 2025"
+  }
+]

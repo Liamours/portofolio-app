@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Python",
+    "image": "tools/python.png",
+    "dark_image": "tools/python-dark.png"
+  },
+  {
+    "name": "Rust",
+    "image": "tools/rust.svg",
+    "dark_image": "tools/rust-dark.svg"
+  },
+  {
+    "name": "C++",
+    "image": "tools/cpp.svg"
+  },
+  {
+    "name": "Go",
+    "image": "tools/go.svg"
+  },
+  {
+    "name": "Git",
+    "image": "tools/git.svg",
+    "dark_image": "tools/git-dark.svg"
+  },
+  {
+    "name": "PyTorch",
+    "image": "tools/pytorch.svg",
+    "dark_image": "tools/pytorch-dark.svg"
+  },
+  {
+    "name": "TensorFlow",
+    "image": "tools/tensorflow.svg",
+    "dark_image": "tools/tensorflow-dark.svg"
+  },
+  {
+    "name": "OpenCV",
+    "image": "tools/opencv.svg",
+    "dark_image": "tools/opencv-dark.svg"
+  },
+  {
+    "name": "Docker",
+    "image": "tools/docker.svg"
+  },
+  {
+    "name": "LaTeX",
+    "image": "tools/latex.svg",
+    "dark_image": "tools/latex-dark.svg"
+  }
+]

@@ -1,0 +1,300 @@
+[
+  {
+    "id": "scintiground",
+    "title": "ScintiGround-38K",
+    "kind": "Research",
+    "summary": "A test set of 38,469 question and location tasks, made from the bone scans of 2,815 patients.",
+    "text": [
+      "Each task uses a front view and a back view of the same patient. The model answers a written question, marks a region on the scan, or does both. Every task has a reference answer that another researcher can check.",
+      "I tested two vision-language models. Both found large skeletal regions more reliably than individual hotspots. A correct answer does not show which part of the scan the model used, so some tasks ask for the location as well."
+    ],
+    "banner": "projects/scintiground-banner.png",
+    "images": [
+      {
+        "src": "projects/scintiground-scan.webp",
+        "alt": "Bone scans taken from the front and back"
+      }
+    ],
+    "support": {
+      "src": "projects/scintiground-question.webp",
+      "alt": "A question and its marked region on a bone scan"
+    },
+    "dataset": "https://doi.org/10.5281/zenodo.23233757",
+    "code": "https://github.com/Liamours/wbbs-vlm-experiment",
+    "label": "Medical imaging / 2026",
+    "paper": "https://link.springer.com/article/10.1007/s10278-026-02567-x"
+  },
+  {
+    "id": "chest-xrays",
+    "title": "Classifying Chest X-Rays",
+    "kind": "Research",
+    "summary": "A model can flag a subtype of pneumonia and still report that pneumonia is absent.",
+    "text": [
+      "I combined chest X-rays from seven public datasets to test a training rule. The rule penalises predictions that contradict a broader diagnosis.",
+      "I presented the study at IBIOMED in October 2026. The code includes the training and evaluation steps."
+    ],
+    "banner": "projects/chest_xrays-banner.png",
+    "images": [
+      {
+        "src": "projects/chest_xrays-attention.png",
+        "alt": "Model attention map on a chest radiograph"
+      }
+    ],
+    "code": "https://github.com/Liamours/research-cxr-hierarchical_classification",
+    "label": "Medical imaging / 2026"
+  },
+  {
+    "id": "bird-sound",
+    "title": "Identifying Birds by Their Calls",
+    "kind": "Research",
+    "summary": "I adapted BirdNET to recognise 200 bird species from recordings in Indonesia and Malaysia.",
+    "text": [
+      "BirdNET reads a spectrogram, which shows how the frequencies in a recording change over time. After fine-tuning, macro F1 rose from 53.6% to 65.9% on the held-out test set.",
+      "We tested the first app at zoos in Bandung and Sarawak. That app needed a server. The later app, NUSA Aves, runs the classifier on the phone and works without a connection."
+    ],
+    "banner": "projects/bird_sound-banner.png",
+    "images": [
+      {
+        "src": "projects/bird_sound-spectrogram.webp",
+        "alt": "Spectrogram of a recorded bird call"
+      }
+    ],
+    "support": {
+      "src": "projects/bird_sound-team.webp",
+      "alt": "The ICITACEE team after the presentation"
+    },
+    "related": "nusa-aves",
+    "label": "Bioacoustics / 2025",
+    "code": "https://github.com/Liamours/Research_Birdsound-Classification_Whisper-Implementation",
+    "paper": "https://ieeexplore.ieee.org/document/11233192"
+  },
+  {
+    "id": "telplastina",
+    "title": "TelplastinaV2",
+    "kind": "Engineering",
+    "summary": "A desktop app for reviewing bone scans without sending them to an external server.",
+    "text": [
+      "I built the app with Rust and Vue. It runs on the researcher’s own computer and shows the front and back views side by side.",
+      "Researchers can correct bone outlines, compare scores by region and export a report. The first image is a preview of version 2.2."
+    ],
+    "images": [
+      {
+        "src": "projects/telplastina-viewer.webp",
+        "alt": "TelplastinaV2 showing the front and back views of a bone scan"
+      }
+    ],
+    "support": {
+      "src": "projects/telplastina-outlines.webp",
+      "alt": "Reference outlines beside model predictions"
+    },
+    "dataset": "https://zenodo.org/records/20342310",
+    "label": "Desktop software / 2026",
+    "paper": "https://doi.org/10.22266/ijies2026.0731.46"
+  },
+  {
+    "id": "fatigue-detection",
+    "title": "Driver Fatigue Detection",
+    "kind": "Engineering",
+    "summary": "A tool for replaying the video behind each driver fatigue alert.",
+    "text": [
+      "During my Trans Track internship at Bandung Techno Park, I built the inference service for fleet dashcams. I also prepared 71,129 clips from three mining fleets for training.",
+      "The reviewer can replay a flagged segment and see how the eye landmarks move over time. These images are from the webcam demonstration."
+    ],
+    "images": [
+      {
+        "src": "projects/fatigue-open_eyes.webp",
+        "alt": "Webcam demonstration with eye landmarks"
+      },
+      {
+        "src": "projects/fatigue-closed_eyes.webp",
+        "alt": "The same demonstration with closed eyes"
+      }
+    ],
+    "label": "Computer vision / 2026",
+    "code": "https://github.com/TelU-TransTrack-Fatigue-Detection/transtrack-cloud-review"
+  },
+  {
+    "id": "pact",
+    "title": "PACT",
+    "kind": "Research",
+    "summary": "PACT matches each helmet and vest to the worker wearing it.",
+    "text": [
+      "When workers stand close together, a detector may count a helmet on one person as protection for another. Our team built PACT to assign each item to the correct worker.",
+      "We used the positions of the head and torso to check individual workers. The report lists the items found on each person."
+    ],
+    "images": [
+      {
+        "src": "projects/pact-workers.webp",
+        "alt": "Road workers with detected body positions, helmets and vests"
+      }
+    ],
+    "code": "https://github.com/Liamours/viskom-safety_equipment",
+    "label": "Computer vision / 2026",
+    "paper": "https://ieeexplore.ieee.org/document/11666600"
+  },
+  {
+    "id": "bht-nexus",
+    "title": "BHT Nexus",
+    "kind": "Engineering",
+    "summary": "A searchable record of the research centre’s publications and documents.",
+    "text": [
+      "Staff at Telkom University’s biomedical research centre collected publication records from several databases. I built a service that puts those records in one dashboard for review.",
+      "I also built a search tool for uploaded documents. It shows the source passage for each answer so staff can check the original wording."
+    ],
+    "images": [
+      {
+        "src": "projects/bht_nexus-portal.webp",
+        "alt": "Telkom University biomedical research portal"
+      }
+    ],
+    "support": {
+      "src": "projects/bht_nexus-dashboard.webp",
+      "alt": "Publication review dashboard"
+    },
+    "label": "Research software / 2026"
+  },
+  {
+    "id": "nusa-aves",
+    "title": "NUSA Aves",
+    "label": "2026 to Present",
+    "summary": "NUSA Aves identifies bird calls on a phone without a connection. Our team was one of 80 finalists at BRIN AIDeaNation 2026.",
+    "text": [
+      "I led the team and built the classifier, the inference server and the command-line tool.",
+      "The earlier app sent each recording to a server. I moved the classifier onto the phone because the birds live in places without a signal.",
+      "The app splits a recording into 3-second segments and classifies each one. It names the species that wins the most segments with a confidence above 0.5.",
+      "It covers 219 species. Each result shows the region where the species lives and its conservation status."
+    ],
+    "code": "https://github.com/Liamours/nusa-aves"
+  },
+  {
+    "id": "bone-metastasis",
+    "title": "Measuring Bone Metastases",
+    "label": "August 2024 to February 2025",
+    "summary": "Software that outlines the skeleton on a bone scan and measures how much of it the cancer has reached.",
+    "text": [
+      "I annotated more than 600 whole-body bone scans with guidance from nuclear medicine physicians at Dr. Hasan Sadikin Hospital.",
+      "An nnU-Net v2 model outlines 12 skeletal regions. The software then calculates the Bone Scan Index, the share of the skeleton with metastases.",
+      "XGBoost and LightGBM use these measurements to classify each patient. The AUC was 0.956.",
+      "The paper is in Knowledge-Based Systems, and the code and dataset are public."
+    ],
+    "code": "https://github.com/Liamours/wbbs-biomarker-quantification",
+    "paper": "https://doi.org/10.1016/j.knosys.2026.116681"
+  },
+  {
+    "id": "cxr-multitask",
+    "title": "Telrax",
+    "label": "2026 to Present",
+    "summary": "Telrax is a web platform for chest X-ray analysis. I redesigned its interface and set up automated browser tests with Playwright.",
+    "text": [
+      "The platform classifies findings on a chest X-ray and outlines the lungs and heart. It reads DICOM files.",
+      "It also drafts a report. A doctor can edit the findings, check the probability of each one and draw on the image.",
+      "The backend uses FastAPI, PostgreSQL and Redis. Each model runs as its own service in Docker."
+    ],
+    "research": true
+  },
+  {
+    "id": "tb-lesion-localization",
+    "title": "Locating Tuberculosis on Chest X-Rays",
+    "label": "August 2026 to Present",
+    "summary": "Two models check a chest X-ray for tuberculosis and draw a box around the lesion.",
+    "text": [
+      "A DenseNet121 classifier flags tuberculosis on the whole image. A YOLO detector then draws the box. I trained the detector on the 1,200 annotated images in TBX11K.",
+      "I compared 17 detector configurations. In 11 of the training runs, only the architecture changed.",
+      "I compared the files and pixels of five public datasets. One dataset was a complete copy of another, and some tuberculosis images were credited to the wrong source.",
+      "I also checked all 21 trained models again from their saved files. My evaluation script had a bug that reported the YOLO accuracy 8 to 11 percentage points too low.",
+      "We plan to run the models on images from Dr. Hasan Sadikin Hospital in Bandung. A teammate is preparing these images."
+    ],
+    "code": "https://github.com/Liamours/research-cxr-localization"
+  },
+  {
+    "id": "tb-timika-severity",
+    "title": "Timika Severity Scores for Tuberculosis",
+    "label": "2026 to Present",
+    "summary": "Software that calculates the Timika score, which rates how severe tuberculosis looks on a chest X-ray.",
+    "text": [
+      "The software divides the lungs into six zones and estimates how much of each zone is affected. It adds points when there is a cavity.",
+      "I compared lung segmentation models with 138 masks drawn by radiologists and chose PSPNet.",
+      "I collected 55,588 chest X-rays from eight public datasets and checked their quality. From these I made a training set of 37,033 images with automatic labels for the six zones.",
+      "I also tested seven methods for finding diseased areas without pixel-level labels, including SAM and MedSAM."
+    ],
+    "code": "https://github.com/Liamours/timika30k-dataset"
+  },
+  {
+    "id": "travlr-embeddings",
+    "title": "Comparing Hotels Across Booking Sites",
+    "label": "2026",
+    "summary": "I trained a model on 3.69 million listings from four providers to group hotels by destination and quality. Our team won the Travlr Data Challenge.",
+    "text": [
+      "The listings came from RateHawk, Expedia, Agoda and HotelBeds. No verified links showed which listings were the same hotel, so the model learned from destination and quality tier.",
+      "I hid the provider’s name during training so that the model would not group hotels by booking site. I then measured how well the four providers mixed.",
+      "The model mixed the providers better than CORAL, MMD and gradient reversal. The paper does not claim better hotel rankings.",
+      "I presented the paper in the ICoICT 2026 Challenge Track."
+    ],
+    "code": "https://github.com/Liamours/icoict26-challenge-b2b_travel_platform",
+    "paper": "https://ieeexplore.ieee.org/document/11664785"
+  },
+  {
+    "id": "chest-xray-vlm",
+    "title": "Describing Chest X-Ray Findings",
+    "label": "2025 to Present",
+    "summary": "I paired image regions with text to study how models describe findings on a chest X-ray.",
+    "text": [
+      "The first model finds unusual areas. The second matches each area to text, and the third writes a structured report.",
+      "Radiologists rated the explanations for 100 cases. I also calculated BLEU and BERTScore."
+    ],
+    "code": "https://github.com/Liamours/nlp-cxr_report_generation"
+  },
+  {
+    "id": "deepfake-detection",
+    "title": "Deepfake Detection in Faces and Voices",
+    "label": "2025 to Present",
+    "summary": "The detector checks the face and the voice separately and reports which one was altered.",
+    "text": [
+      "It splits a video into 2-second segments. VideoMAE reads the picture and Whisper reads the sound. A gate then sends each segment to the audio model or the visual model.",
+      "I trained it on PolyglotFake, FakeAVCeleb, HiDF, CelebDFv2 and FF++. No person appears in both the training and test data.",
+      "Its accuracy equals that of a fixed combination of the two models. On new datasets the ranking of videos held, but the decision threshold did not.",
+      "A 2-minute video takes about 24 seconds on a laptop with an RTX 4050."
+    ],
+    "code": "https://github.com/Liamours/research-deepfake_classification",
+    "paper": "https://ieeexplore.ieee.org/document/11754844"
+  },
+  {
+    "id": "sentiment-analysis",
+    "title": "Text Sentiment Classification",
+    "label": "August 2023 to May 2024",
+    "summary": "For my final CCI project, I compared six models for classifying text as positive, neutral or negative.",
+    "text": [
+      "The models were LSTM, GRU, BERT, LightGBM, XGBoost and CatBoost. All six used the same dataset.",
+      "Accuracy reached 70% after I tried different embeddings and architectures."
+    ]
+  },
+  {
+    "id": "retogen",
+    "title": "Retogen",
+    "summary": "Retogen lets editors publish and moderate technology reviews. Readers can rate articles and reply to one another in nested threads.",
+    "text": [
+      "Users and administrators have separate permissions. Editors can upload images, and the site checks the file format.",
+      "The project has 185 automated tests."
+    ],
+    "code": "https://github.com/Liamours/aplikasi_berbasis_platform-retogen"
+  },
+  {
+    "id": "anothem",
+    "title": "Anothem",
+    "summary": "A desktop writing tool that runs language models on the user’s own computer and keeps a running summary of long stories.",
+    "text": [
+      "It can run several models, including a custom recurrent model.",
+      "The app checks whether the current passage is description, dialogue or a scene, and adds matching writing instructions for the model."
+    ]
+  },
+  {
+    "id": "ar-face-filter",
+    "title": "Face Filter App",
+    "summary": "A browser app that tracks facial landmarks and places animated filters over live video for a local churros business.",
+    "text": [
+      "It has three animated filters and runs at 10 frames per second on Streamlit Cloud.",
+      "OpenCV draws the filters on the server, so customers do not install anything."
+    ],
+    "code": "https://github.com/Liamours/kewirausahaan-churcol-website"
+  }
+]

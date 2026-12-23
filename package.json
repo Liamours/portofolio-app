@@ -1,0 +1,22 @@
+{
+  "name": "rifqi-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --config config/vite.config.js",
+    "build": "node scripts/build.js",
+    "preview": "vite preview --config config/vite.config.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "vite": "^8.4.5"
+  }
+}
