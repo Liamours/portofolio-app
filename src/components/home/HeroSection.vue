@@ -34,8 +34,8 @@ p{font-size:clamp(18px,1.43vw,22px);max-width:min(27em,93%);line-height:1.43;col
 .secondary:hover{background:#ffffff20}
 .portrait{margin-right:calc(0px - var(--outer));position:relative;display:flex}
 /* The pattern keeps its proportions, so it fades out on the left and runs past
-   the window edge when the column is narrow. */
-.portrait:before{content:"";flex:none;margin-left:auto;aspect-ratio:97/90;background:url(@/assets/patterns/cover-wave.svg) center/cover}
+   the window edge when the column is narrow. Safari needs the explicit height. */
+.portrait:before{content:"";flex:none;height:100%;margin-left:auto;aspect-ratio:97/90;background:url(@/assets/patterns/cover-wave.svg) center/cover}
 .portrait img{position:absolute;bottom:0;left:2%;width:min(96%,600px);max-height:91%;object-fit:contain;object-position:bottom}
 @media(max-width:950px){
  .hero{grid-template-columns:57% 43%}
